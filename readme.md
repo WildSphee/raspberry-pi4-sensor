@@ -37,6 +37,7 @@ Add **4.7kΩ–10kΩ** between **VCC** and **DATA**.
 
 # 2. Commands I Ran Before the Final Fix (Full History)
 
+```
 cd /usr/local/lib/python3.7/dist-packages/Adafruit_DHT/
 ls
 /usr/local/lib/python3.13/dist-packages/Adafruit_DHT-1.4.0-py3.13-linux-aarch64.egg/Adafruit_DHT
@@ -61,8 +62,7 @@ sudo apt install python3-rpi.gpio
 ps aux | grep dht
 sudo kill <pid>
 python3 dht11.py
-
-(End of history)
+```
 
 Summary of failed approaches:
 
@@ -77,29 +77,29 @@ Summary of failed approaches:
 # 3. Clean, Final Working Setup (REPRODUCIBLE)
 
 ## 3.1 Install system packages
-
+```
 sudo apt update
 sudo apt install -y python3 python3-venv python3-rpi.gpio gpiod libgpiod3 python3-libgpiod
-
+```
 ## 3.2 Create project directory + venv
-
+```
 mkdir -p ~/Desktop/TempSensor
 cd ~/Desktop/TempSensor
 
 python3 -m venv venv
 source venv/bin/activate
-
+```
 ## 3.3 Install FINAL working Python libraries inside venv
-
+```
 pip install --upgrade pip
 pip install adafruit-blinka adafruit-circuitpython-dht
-
+```
 (Use --break-system-packages only if the OS complains.)
 
 ---
 
 # 4. FINAL Working Python Script (dht11.py)
-
+```
 import time
 import board
 import adafruit_dht
@@ -122,13 +122,13 @@ while True:
         print("Read error:", e)
 
     time.sleep(2)
-
+```
 Run it:
-
+```
 cd ~/Desktop/TempSensor
 source venv/bin/activate
 python3 dht11.py
-
+```
 ---
 
 # 5. Troubleshooting Notes
@@ -143,13 +143,6 @@ Causes:
 ## 5.2 “Unknown platform”
 Caused by old Adafruit_DHT library.  
 Fix: use adafruit-blinka + adafruit-circuitpython-dht.
-
-## 5.3 Test GPIO4 manually
-
-gpioget gpiochip0 4
-
-Should output 0 or 1.  
-If you jumper GPIO4 → 3.3V, the value should flip to 1.
 
 ---
 
