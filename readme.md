@@ -35,33 +35,10 @@ Add **4.7kΩ–10kΩ** between **VCC** and **DATA**.
 
 ---
 
-# 2. Commands I Ran Before the Final Fix (Full History)
+# 2. Just install the latest lib, don't mess with old deprecated one
 
 ```
-cd /usr/local/lib/python3.7/dist-packages/Adafruit_DHT/
-ls
-/usr/local/lib/python3.13/dist-packages/Adafruit_DHT-1.4.0-py3.13-linux-aarch64.egg/Adafruit_DHT
-cd /usr/local/lib/python3.13/dist-packages/Adafruit_DHT-1.4.0-py3.13-linux-aarch64.egg/Adafruit_DHT
-ls
-sudo chmod a+w platform_detect.py
-cd ~
-cd Desktop/TempSensor/
-source venv/bin/activate
-python3 dht11.py
-deactivate
-python3 dht11.py
-pip uninstall -y Adafruit_DHT
-pip install Adafruit-DHT-Fixed
-pip uninstall -y Adafruit_DHT
-pip install adafruit-blinka adafruit-circuitpython-dht
-sudo pip install adafruit-blinka adafruit-circuitpython-dht
 pip install adafruit-blinka adafruit-circuitpython-dht --break-system-packages
-pip uninstall -y Adafruit_DHT --break-system-packages
-sudo pip uninstall -y Adafruit_DHT --break-system-packages
-sudo apt install python3-rpi.gpio
-ps aux | grep dht
-sudo kill <pid>
-python3 dht11.py
 ```
 
 Summary of failed approaches:
